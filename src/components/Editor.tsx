@@ -49,6 +49,24 @@ export default function WorkspaceManager({ id }: { id: string }) {
     syncDocsList(globalWorkspace);
   }, [id]);
 
+  // 🚀 HYDRATION SIDE-EFFECT
+  useEffect(() => {
+    // Only attempt hydration if the doc is loaded but has no root
+    if (activeDoc && activeDoc.loaded && !activeDoc.root) {
+      try {
+        const pageBlockId = activeDoc.addBlock("affine:page", { title: new Y.Text("") });
+        activeDoc.addBlock("affine:surface", {}, pageBlockId);
+        const noteId = activeDoc.addBlock("affine:note", { displayMode: 'both', xywh: '[0,0,800,95]' }, pageBlockId);
+        activeDoc.addBlock("affine:paragraph", { text: new Y.Text("") }, noteId);
+        
+        // Force a re-render now that the root exists
+        setBootTrigger(prev => prev + 1);
+      } catch (e) {
+        console.error("Critical Hydration Failure:", e);
+      }
+    }
+  }, [activeDoc, activeDoc?.loaded]);
+
   // 🚀 THE NATIVE HYDRATOR & BOOTLOADER
   const handleOpenDoc = (targetId: string) => {
     if (!globalWorkspace || typeof targetId !== "string") return;
@@ -194,17 +212,6 @@ export default function WorkspaceManager({ id }: { id: string }) {
   }
 
   if (!activeDoc.root) {
-    try {
-      const pageBlockId = activeDoc.addBlock("affine:page", { title: new Y.Text("Untitled Page") });
-      activeDoc.addBlock("affine:surface", {}, pageBlockId);
-      const noteId = activeDoc.addBlock("affine:note", { displayMode: 'both', xywh: '[0,0,800,95]' }, pageBlockId);
-      activeDoc.addBlock("affine:paragraph", { text: new Y.Text("") }, noteId);
-    } catch (e) {
-      console.warn("Hydration error:", e);
-    }
-    setTimeout(() => {
-      setBootTrigger(prev => prev + 1);
-    }, 50);
     return (
       <div className="w-full h-full flex flex-col items-center justify-center bg-zinc-50" style={{ height: 'calc(100vh - 3.5rem)' }}>
         <div className="animate-pulse text-zinc-500 font-medium">Initializing Document...</div>
