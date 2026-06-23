@@ -3,15 +3,27 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --webpack",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "next lint"
   },
   "dependencies": {
+    "@blocksuite/affine-components": "^0.0.0-canary-20250316001624",
+    "@blocksuite/blocks": "^0.0.0-canary-20250316001624",
+    "@blocksuite/global": "^0.0.0-canary-20250316001624",
+    "@blocksuite/icons": "2.1",
+    "@blocksuite/inline": "^0.0.0-canary-20250316001624",
+    "@blocksuite/presets": "^0.0.0-canary-20250316001624",
+    "@blocksuite/store": "^0.0.0-canary-20250316001624",
+    "@toeverything/theme": "^1.1.23",
+    "lit": "^3.3.3",
+    "lit-html": "^3.3.3",
+    "lucide-react": "^1.21.0",
     "next": "16.2.9",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "yjs": "^13.6.31"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
